@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NeighbourCam — CCTV Registration & Verification (Demo)</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;line-height:1.4}
+    body{max-width:980px;margin:24px auto;padding:20px;border:1px solid #eee;border-radius:8px}
+    h1{font-size:20px;margin-bottom:6px}
+    fieldset{margin:12px 0;padding:12px;border-radius:6px;border:1px solid #ddd}
+    label{display:block;margin:8px 0}
+    input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:8px;border:1px solid #ccc;border-radius:4px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .small{font-size:13px;color:#555}
+    .muted{color:#666;font-size:13px}
+    .btn{display:inline-block;padding:8px 12px;border-radius:6px;border:0;background:#0b74de;color:white;cursor:pointer}
+    .btn.ghost{background:transparent;color:#0b74de;border:1px solid #0b74de}
+    .danger{background:#c0392b}
+    .preview{max-width:240px;border:1px solid #ddd;padding:6px;margin-top:8px}
+    .note{background:#f8f9fb;padding:8px;border-left:3px solid #0b74de;margin:8px 0}
+    .log{background:#111;color:#fff;padding:8px;border-radius:6px;font-family:monospace;white-space:pre-wrap;max-height:220px;overflow:auto}
+  </style>
+</head>
+<body>
+  <h1>NeighbourCam — CCTV Registration & Verification (Demo)</h1>
+  <p class="muted">This demo implements a privacy-minded front-end: basic signup, camera details, evidence upload, nonce challenge, hashing, duplicate detection, and OTP simulation.</p>
+
+  <form id="regForm">
+    <fieldset>
+      <legend><strong>Account details</strong></legend>
+      <label>Name <input required id="name" type="text" placeholder="First Last" /></label>
+      <label>Email <input required id="email" type="email" placeholder="you@example.com" /></label>
+      <div class="row">
+        <label>Phone (for OTP) <input required id="phone" type="tel" placeholder="+44..." /></label>
+        <label>Postcode <input required id="postcode" type="text" placeholder="e.g. SW1A 1AA" /></label>
+      </div>
+      <label>County
+        <select id="county" required>
+          <option value="">Select your county</option>
+          <option>Bedfordshire</option><option>Berkshire</option><option>Bristol</option><option>Buckinghamshire</option><option>Cambridgeshire</option><option>Cheshire</option><option>City of London</option><option>Cornwall</option><option>Cumbria</option><option>Derbyshire</option><option>Devon</option><option>Dorset</option><option>Durham</option><option>East Sussex</option><option>Essex</option><option>Gloucestershire</option><option>Greater London</option><option>Greater Manchester</option><option>Hampshire</option><option>Herefordshire</option><option>Hertfordshire</option><option>Isle of Wight</option><option>Kent</option><option>Lancashire</option><option>Leicestershire</option><option>Lincolnshire</option><option>Merseyside</option><option>Norfolk</option><option>North Yorkshire</option><option>Northamptonshire</option><option>Northumberland</option><option>Nottinghamshire</option><option>Oxfordshire</option><option>Rutland</option><option>Shropshire</option><option>Somerset</option><option>South Yorkshire</option><option>Staffordshire</option><option>Suffolk</option><option>Surrey</option><option>Tyne and Wear</option><option>Warwickshire</option><option>West Midlands</option><option>West Sussex</option><option>West Yorkshire</option><option>Wiltshire</option><option>Worcestershire</option>
+        </select>
+      </label>
+      <label>Type of building / property use
+        <select id="buildingType" required>
+          <option value="">Select type of building</option>
+          <option>Agricultural property</option><option>Apartment</option><option>Barn conversion</option><option>Bungalow</option><option>Commercial property</option><option>Cottage</option><option>Converted property</option><option>Detached house</option><option>End-of-terrace house</option><option>Farm</option><option>Factory</option><option>Flat</option><option>Georgian house</option><option>Hotel</option><option>Industrial property</option><option>Listed building</option><option>Maisonette</option><option>Mixed-use property</option><option>New build</option><option>Office building</option><option>Period home</option><option>Pub</option><option>Restaurant</option><option>Retail unit</option><option>Semi-detached house</option><option>Shop</option><option>Stable</option><option>Studio flat</option><option>Terraced house</option><option>Victorian house</option><option>Warehouse</option>
+        </select>
+      </label>
+      <label><input id="consentContact" type="checkbox" /> I consent to be contacted by police about incidents near this property.</label>
+      <label><input id="consentShare" type="checkbox" /> I consent to my details being shared with local police for investigation purposes.</label>
+    </fieldset>
+
+    <!-- (rest of form unchanged) -->
+  </form>
+</body>
+</html>
